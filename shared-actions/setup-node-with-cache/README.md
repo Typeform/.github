@@ -32,6 +32,7 @@ Standardized Node.js setup with enhanced yarn/pnpm caching and GitHub packages r
 |-------|-------------|----------|---------|
 | `node-version` | Node.js version to use (ignored if use-asdf is true) | No | `'20'` |
 | `use-asdf` | Use asdf-vm for version management | No | `'false'` |
+| `turbo-cache` | Set up the Turborepo cache ([rharkor/caching-for-turbo](https://github.com/rharkor/caching-for-turbo)) for jobs that run `turbo run` | No | `'false'` |
 | `GH_TOKEN` | GitHub token for private packages | Yes | - |
 | `package-manager` | Package manager: `yarn` or `pnpm` | No | `'yarn'` |
 | `enable-yarn-cache` | Enable yarn global cache (~/.cache/yarn) | No | `'true'` |
