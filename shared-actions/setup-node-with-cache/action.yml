@@ -9,6 +9,10 @@ inputs:
     description: 'Use asdf-vm for version management (reads from .tool-versions)'
     required: false
     default: 'false'
+  turbo-cache:
+    description: 'Restore and save the Turborepo cache through the GitHub Actions cache (rharkor/caching-for-turbo), for jobs that run `turbo run`'
+    required: false
+    default: 'false'
   GH_TOKEN:
     description: 'GitHub token for private packages'
     required: true
@@ -95,6 +99,12 @@ runs:
         npm config set '//npm.pkg.github.com/:_authToken' ${{ inputs.GH_TOKEN }}
         npm config set @typeform:registry https://npm.pkg.github.com/
     
+    # Turborepo cache: turbo run reads and writes task outputs through a local server backed by
+    # the GitHub Actions cache. Same pin as frontend-pr-workflow's turbo-cache steps.
+    - name: Setup Turbo cache
+      if: ${{ inputs.turbo-cache == 'true' && !env.ACT }}
+      uses: rharkor/caching-for-turbo@2238fae6eb9a9936f92356f54cb3660200d105e7 # v2.5.1
+
     # Cache 2: package manager dependencies (node_modules and package-manager global cache)
     # This cache changes whenever package.json or lockfile is modified.
     # It's separate from the asdf cache so that dependency updates don't invalidate
