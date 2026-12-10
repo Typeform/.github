@@ -10,6 +10,9 @@
     "analytics-node": "6.2.0",
     "@actions/core": "3.0.1"
   },
+  "resolutions": {
+    "axios": "1.22.0"
+  },
   "devDependencies": {
     "@vercel/ncc": "0.44.0"
   },
