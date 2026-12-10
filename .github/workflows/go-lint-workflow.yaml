@@ -60,6 +60,11 @@ jobs:
     steps:
       - name: Check out Git repository
         uses: actions/checkout@v7
+        with:
+          # On merge_group, golangci-lint-action diffs against the queue's base sha
+          # (--new-from-rev), which a shallow clone doesn't contain, so every existing
+          # issue gets reported. PRs use --new-from-patch and need no history.
+          fetch-depth: ${{ github.event_name != 'merge_group' && 1 || 0 }}
 
       - name: Check out repository containing linter config
         uses: actions/checkout@v7
@@ -113,7 +118,7 @@ jobs:
 
       - name: Comment body
         id: comment-body-content
-        if: ${{ !contains(github.ref, 'refs/heads/master') && !contains(github.ref, 'refs/heads/main') && (success() || failure()) }}
+        if: ${{ github.event_name != 'merge_group' && !contains(github.ref, 'refs/heads/master') && !contains(github.ref, 'refs/heads/main') && (success() || failure()) }}
         run: |
           if [[ "${{ steps.runlint.outcome }}" == "success" ]]; then
             echo "results=$(echo ":tada::tada: **Congratulations! Your code seems to be really nice!** :tada::tada:")" >> $GITHUB_OUTPUT
@@ -122,7 +127,7 @@ jobs:
           fi
 
       - name: Find previous lint comment
-        if: ${{ !contains(github.ref, 'refs/heads/master') && !contains(github.ref, 'refs/heads/main') && (success() || failure()) }}
+        if: ${{ github.event_name != 'merge_group' && !contains(github.ref, 'refs/heads/master') && !contains(github.ref, 'refs/heads/main') && (success() || failure()) }}
         uses: peter-evans/find-comment@v4
         id: previous-lint-comment
         with:
@@ -130,7 +135,7 @@ jobs:
           body-includes: To run the linter locally
 
       - name: Publish lint comment
-        if: ${{ !contains(github.ref, 'refs/heads/master') && !contains(github.ref, 'refs/heads/main') && (success() || failure()) }}
+        if: ${{ github.event_name != 'merge_group' && !contains(github.ref, 'refs/heads/master') && !contains(github.ref, 'refs/heads/main') && (success() || failure()) }}
         uses: peter-evans/create-or-update-comment@v5
         env:
           ECR_REGISTRY: ${{ secrets.ECR_REGISTRY }}
