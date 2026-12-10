@@ -60,6 +60,11 @@ jobs:
     steps:
       - name: Check out Git repository
         uses: actions/checkout@v7
+        with:
+          # On merge_group, golangci-lint-action diffs against the queue's base sha
+          # (--new-from-rev), which a shallow clone doesn't contain, so every existing
+          # issue gets reported. PRs use --new-from-patch and need no history.
+          fetch-depth: ${{ github.event_name == 'merge_group' && 0 || 1 }}
 
       - name: Check out repository containing linter config
         uses: actions/checkout@v7
