@@ -333,7 +333,7 @@ jobs:
         uses: actions/checkout@v6
       
       - name: Setup Node with Cache
-        uses: Typeform/.github/shared-actions/setup-node-with-cache@v1
+        uses: Typeform/.github/shared-actions/setup-node-with-cache@test/NOJIRA-123-setup-node-cache-key-once
         with:
           node-version: ${{ inputs.node-version }}
           use-asdf: ${{ inputs.use-asdf }}
@@ -414,7 +414,7 @@ jobs:
         uses: actions/checkout@v6
       
       - name: Setup Node with Cache
-        uses: Typeform/.github/shared-actions/setup-node-with-cache@v1
+        uses: Typeform/.github/shared-actions/setup-node-with-cache@test/NOJIRA-123-setup-node-cache-key-once
         with:
           node-version: ${{ inputs.node-version }}
           use-asdf: ${{ inputs.use-asdf }}
@@ -542,7 +542,7 @@ jobs:
         uses: actions/checkout@v6
       
       - name: Setup Node with Cache
-        uses: Typeform/.github/shared-actions/setup-node-with-cache@v1
+        uses: Typeform/.github/shared-actions/setup-node-with-cache@test/NOJIRA-123-setup-node-cache-key-once
         with:
           node-version: ${{ inputs.node-version }}
           use-asdf: ${{ inputs.use-asdf }}
@@ -610,7 +610,7 @@ jobs:
         uses: actions/checkout@v6
       
       - name: Setup Node with Cache
-        uses: Typeform/.github/shared-actions/setup-node-with-cache@v1
+        uses: Typeform/.github/shared-actions/setup-node-with-cache@test/NOJIRA-123-setup-node-cache-key-once
         with:
           node-version: ${{ inputs.node-version }}
           use-asdf: ${{ inputs.use-asdf }}
