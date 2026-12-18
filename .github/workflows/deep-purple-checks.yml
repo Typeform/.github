@@ -23,6 +23,9 @@ jobs:
   run-deep-purple-tests:
     name: Run Deep Purple Tests Against Changes
     runs-on: ["${{ inputs.runner }}"]
+    permissions:
+      contents: read
+      pull-requests: write
 
     steps:
       - name: Check out Git repository
@@ -64,7 +67,7 @@ jobs:
 
       - name: Find previous Deep Purple run comment
         if: ${{ (github.event_name == 'pull_request' || github.event_name == 'pull_request_target') && !cancelled() }}
-        uses: peter-evans/find-comment@v4
+        uses: peter-evans/find-comment@b30e6a3c0ed37e7c023ccd3f1db5c6c0b0c23aad
         id: previous-deep-purple-comment
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -73,7 +76,7 @@ jobs:
 
       - name: Publish Deep Purple comment
         if: ${{ (github.event_name == 'pull_request' || github.event_name == 'pull_request_target') && !cancelled() }}
-        uses: peter-evans/create-or-update-comment@v5
+        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           comment-id: ${{ steps.previous-deep-purple-comment.outputs.comment-id }}
