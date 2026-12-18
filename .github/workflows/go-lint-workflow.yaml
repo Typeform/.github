@@ -56,6 +56,9 @@ jobs:
     if: ${{ github.actor != 'dependabot[bot]' }}
     name: Run linter
     runs-on: 'ubuntu-latest'
+    permissions:
+      contents: read
+      pull-requests: write
 
     steps:
       - name: Check out Git repository
@@ -104,7 +107,7 @@ jobs:
 
       - name: golangci-lint
         id: runlint
-        uses: jenseng/dynamic-uses@v1
+        uses: jenseng/dynamic-uses@8bc24f0360175e710da532c4d19eafdbed489a06
         with:
           uses: golangci/golangci-lint-action@${{ inputs.golangci-lint-action-version }}
           with: |
@@ -128,7 +131,7 @@ jobs:
 
       - name: Find previous lint comment
         if: ${{ github.event_name != 'merge_group' && !contains(github.ref, 'refs/heads/master') && !contains(github.ref, 'refs/heads/main') && (success() || failure()) }}
-        uses: peter-evans/find-comment@v4
+        uses: peter-evans/find-comment@b30e6a3c0ed37e7c023ccd3f1db5c6c0b0c23aad
         id: previous-lint-comment
         with:
           issue-number: ${{ github.event.number }}
@@ -136,7 +139,7 @@ jobs:
 
       - name: Publish lint comment
         if: ${{ github.event_name != 'merge_group' && !contains(github.ref, 'refs/heads/master') && !contains(github.ref, 'refs/heads/main') && (success() || failure()) }}
-        uses: peter-evans/create-or-update-comment@v5
+        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9
         env:
           ECR_REGISTRY: ${{ secrets.ECR_REGISTRY }}
         with:
